@@ -14,6 +14,8 @@ GITHUB = Path(__file__).parents[1]
 # Actions a job that must restore no cache may use, with the inputs that turn their caches off. Add an action only after
 # reading whether it restores a cache.
 CACHE_INPUTS: dict[str, dict[str, str]] = {
+    # Fork-only OCR action: its composite steps run setup-node without cache, checkout, github-script and upload-artifact.
+    '4evour/open-code-review': {},
     'CodSpeedHQ/action': {'cache-instruments': 'false'},
     'actions/checkout': {},
     'actions/create-github-app-token': {},
