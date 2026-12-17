@@ -598,6 +598,8 @@ jobs:
 
       # Run inside `quality checks`, which finishes several minutes before the test/coverage critical path.
       - name: Check public API compatibility with the latest release
+        # The fork has no release tags, so the release-ancestry baseline this step fetches does not exist there.
+        if: github.repository == 'pydantic/pydantic-ai'
         env:
           GH_TOKEN: ${{ github.token }}
           UV_NO_SYNC: "1"
