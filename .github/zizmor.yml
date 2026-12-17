@@ -1,4 +1,10 @@
 rules:
+  # Fork-only OCR workflow: it reviews pull requests from the base repository, without checking out or running
+  # pull-request code. The upstream repository does not carry this workflow.
+  dangerous-triggers:
+    ignore:
+      - ocr-review-opencode.yml
+
   # setup-uv and setup-node use integrity-checked package registries (PyPI, npm) with
   # lockfile hash-based cache keys. The HuggingFace model cache lacks integrity checks but
   # is only used in test jobs that don't publish artifacts to external systems.
